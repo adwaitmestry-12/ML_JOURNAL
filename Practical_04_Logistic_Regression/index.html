@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 4 - Logistic Regression</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 04</p>
+<h1><span class="mark">Logistic Regression</span></h1>
+<h2><span class="h">Aim</span></h2><p>To implement Logistic Regression for classification and evaluate it using a confusion matrix, accuracy, precision, recall, and F1-score.</p>
+<h2><span class="h">Theory</span></h2><p>Logistic Regression is a supervised classification algorithm. It estimates the probability of a class and assigns a predicted label. This practical uses the breast-cancer dataset and standardises features before training.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import matplotlib.pyplot as plt
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score, ConfusionMatrixDisplay
+
+data = load_breast_cancer()
+X, y = data.data, data.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=24, stratify=y
+)
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print(&quot;Confusion Matrix:\n&quot;, confusion_matrix(y_test, y_pred))
+print(&quot;Accuracy:&quot;, round(accuracy_score(y_test, y_pred), 4))
+print(&quot;Precision:&quot;, round(precision_score(y_test, y_pred), 4))
+print(&quot;Recall:&quot;, round(recall_score(y_test, y_pred), 4))
+print(&quot;F1 Score:&quot;, round(f1_score(y_test, y_pred), 4))
+
+ConfusionMatrixDisplay.from_predictions(
+    y_test, y_pred, display_labels=[&quot;Malignant&quot;, &quot;Benign&quot;], cmap=&quot;Blues&quot;
+)
+plt.title(&quot;Practical 4 - Logistic Regression&quot;)
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Confusion Matrix:
+ [[39  3]
+ [ 0 72]]
+Accuracy: 0.9737
+Precision: 0.96
+Recall: 1.0
+F1 Score: 0.9796</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 4"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">The model reached an accuracy of 0.9737 on 114 test samples (111 correct). The confusion matrix [[39, 3], [0, 72]] shows 3 malignant samples predicted as benign and no benign sample missed. Treating benign as the positive class, precision is 0.96, recall is 1.0 and F1 is 0.9796.</div>
+<nav class="pn"><a href="../Practical_03_Linear_Regression/index.html">Previous: Linear Regression</a><a href="../Practical_05_Decision_Tree/index.html">Next: Decision Tree Classification</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

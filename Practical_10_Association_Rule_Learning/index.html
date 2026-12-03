@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 10 - Association Rule Learning</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 10</p>
+<h1><span class="mark">Association Rule Learning</span></h1>
+<h2><span class="h">Aim</span></h2><p>To find frequent itemsets and association rules from transaction data using the Apriori algorithm.</p>
+<h2><span class="h">Theory</span></h2><p>Association Rule Learning is an unsupervised data-mining technique used to discover relationships among items. Apriori finds itemsets that meet a minimum support threshold. Rules are evaluated using support, confidence, and lift.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import pandas as pd
+import matplotlib.pyplot as plt
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+transactions = [
+    [&quot;Bread&quot;, &quot;Milk&quot;, &quot;Eggs&quot;],
+    [&quot;Bread&quot;, &quot;Diaper&quot;, &quot;Beer&quot;],
+    [&quot;Milk&quot;, &quot;Diaper&quot;, &quot;Beer&quot;, &quot;Cola&quot;],
+    [&quot;Bread&quot;, &quot;Milk&quot;, &quot;Diaper&quot;, &quot;Beer&quot;],
+    [&quot;Bread&quot;, &quot;Milk&quot;, &quot;Cola&quot;],
+    [&quot;Milk&quot;, &quot;Eggs&quot;, &quot;Cola&quot;]
+]
+
+encoder = TransactionEncoder()
+encoded = encoder.fit(transactions).transform(transactions)
+df = pd.DataFrame(encoded, columns=encoder.columns_)
+
+frequent = apriori(df, min_support=0.30, use_colnames=True)
+rules = association_rules(frequent, metric=&quot;confidence&quot;, min_threshold=0.60)
+
+print(&quot;Frequent Itemsets:\n&quot;, frequent.to_string(index=False))
+print(&quot;\nAssociation Rules:\n&quot;,
+      rules[[&quot;antecedents&quot;, &quot;consequents&quot;, &quot;support&quot;, &quot;confidence&quot;, &quot;lift&quot;]].to_string(index=False))
+
+support = df.mean().sort_values(ascending=False)
+support.plot(kind=&quot;bar&quot;, title=&quot;Item Support&quot;)
+plt.ylabel(&quot;Support&quot;)
+plt.tight_layout()
+plt.show()
+
+# Show the strongest rules as readable text
+print(&quot;\nSelected rules:&quot;)
+for _, row in rules.sort_values(&quot;confidence&quot;, ascending=False).head(5).iterrows():
+    left = &quot;, &quot;.join(sorted(row[&quot;antecedents&quot;]))
+    right = &quot;, &quot;.join(sorted(row[&quot;consequents&quot;]))
+    print(f&quot;{left} -&gt; {right} | support={row[&#x27;support&#x27;]:.2f}, &quot;
+          f&quot;confidence={row[&#x27;confidence&#x27;]:.2f}, lift={row[&#x27;lift&#x27;]:.2f}&quot;)</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Frequent Itemsets:
+  support                         itemsets
+0.500000                frozenset({Beer})
+0.666667               frozenset({Bread})
+0.500000                frozenset({Cola})
+0.500000              frozenset({Diaper})
+0.333333                frozenset({Eggs})
+0.833333                frozenset({Milk})
+0.333333         frozenset({Beer, Bread})
+0.500000        frozenset({Beer, Diaper})
+0.333333          frozenset({Beer, Milk})
+0.333333       frozenset({Diaper, Bread})
+0.500000         frozenset({Milk, Bread})
+0.500000          frozenset({Cola, Milk})
+0.333333        frozenset({Diaper, Milk})
+0.333333          frozenset({Milk, Eggs})
+0.333333 frozenset({Beer, Diaper, Bread})
+0.333333  frozenset({Beer, Diaper, Milk})
+
+Association Rules:
+                antecedents                consequents  support  confidence  lift
+         frozenset({Beer})         frozenset({Bread}) 0.333333    0.666667   1.0
+         frozenset({Beer})        frozenset({Diaper}) 0.500000    1.000000   2.0
+       frozenset({Diaper})          frozenset({Beer}) 0.500000    1.000000   2.0
+         frozenset({Beer})          frozenset({Milk}) 0.333333    0.666667   0.8
+       frozenset({Diaper})         frozenset({Bread}) 0.333333    0.666667   1.0
+         frozenset({Milk})         frozenset({Bread}) 0.500000    0.600000   0.9
+        frozenset({Bread})          frozenset({Milk}) 0.500000    0.750000   0.9
+         frozenset({Cola})          frozenset({Milk}) 0.500000    1.000000   1.2
+         frozenset({Milk})          frozenset({Cola}) 0.500000    0.600000   1.2
+       frozenset({Diaper})          frozenset({Milk}) 0.333333    0.666667   0.8
+         frozenset({Eggs})          frozenset({Milk}) 0.333333    1.000000   1.2
+ frozenset({Beer, Diaper})         frozenset({Bread}) 0.333333    0.666667   1.0
+  frozenset({Beer, Bread})        frozenset({Diaper}) 0.333333    1.000000   2.0
+frozenset({Diaper, Bread})          frozenset({Beer}) 0.333333    1.000000   2.0
+         frozenset({Beer}) frozenset({Diaper, Bread}) 0.333333    0.666667   2.0
+       frozenset({Diaper})   frozenset({Beer, Bread}) 0.333333    0.666667   2.0
+ frozenset({Beer, Diaper})          frozenset({Milk}) 0.333333    0.666667   0.8
+   frozenset({Beer, Milk})        frozenset({Diaper}) 0.333333    1.000000   2.0
+ frozenset({Diaper, Milk})          frozenset({Beer}) 0.333333    1.000000   2.0
+         frozenset({Beer})  frozenset({Diaper, Milk}) 0.333333    0.666667   2.0
+       frozenset({Diaper})    frozenset({Beer, Milk}) 0.333333    0.666667   2.0
+
+Selected rules:
+Beer -&gt; Diaper | support=0.50, confidence=1.00, lift=2.00
+Diaper -&gt; Beer | support=0.50, confidence=1.00, lift=2.00
+Beer, Bread -&gt; Diaper | support=0.33, confidence=1.00, lift=2.00
+Eggs -&gt; Milk | support=0.33, confidence=1.00, lift=1.20
+Cola -&gt; Milk | support=0.50, confidence=1.00, lift=1.20</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 10"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">Apriori found the frequent itemsets at minimum support 0.30 and generated rules at minimum confidence 0.60. The strongest rules are Diaper → Beer and Beer → Diaper (support 0.50, confidence 1.00, lift 2.00). A lift above 1 means the items are bought together more often than by chance.</div>
+<nav class="pn"><a href="../Practical_09_PCA/index.html">Previous: Principal Component Analysis (PCA)</a><span></span></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 2 - Regression Techniques</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 02</p>
+<h1><span class="mark">Regression Techniques</span></h1>
+<h2><span class="h">Aim</span></h2><p>To study and implement a regression technique for predicting a continuous numerical value.</p>
+<h2><span class="h">Theory</span></h2><p>Regression is a supervised machine-learning method used to predict numerical outcomes. Linear Regression models the relationship between an input variable and a target using a best-fit straight line. The model is trained on study-hours and marks data, then evaluated using MAE, MSE, RMSE, and R².</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# Simple regression: predict marks from study hours
+X = np.array([[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]])
+y = np.array([35, 40, 50, 55, 65, 70, 75, 85, 90, 95])
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=24
+)
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print(&quot;Regression Technique: Linear Regression&quot;)
+print(&quot;Actual values:&quot;, y_test)
+print(&quot;Predicted values:&quot;, np.round(y_pred, 2))
+print(&quot;MAE:&quot;, round(mean_absolute_error(y_test, y_pred), 2))
+print(&quot;MSE:&quot;, round(mean_squared_error(y_test, y_pred), 2))
+print(&quot;RMSE:&quot;, round(np.sqrt(mean_squared_error(y_test, y_pred)), 2))
+print(&quot;R2 Score:&quot;, round(r2_score(y_test, y_pred), 4))
+
+plt.scatter(X, y, label=&quot;Actual data&quot;)
+line_x = np.linspace(X.min(), X.max(), 100).reshape(-1, 1)
+plt.plot(line_x, model.predict(line_x), label=&quot;Regression line&quot;)
+plt.xlabel(&quot;Study Hours&quot;)
+plt.ylabel(&quot;Marks&quot;)
+plt.title(&quot;Linear Regression&quot;)
+plt.legend()
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Regression Technique: Linear Regression
+Actual values: [95 65]
+Predicted values: [97.5 62.5]
+MAE: 2.5
+MSE: 6.25
+RMSE: 2.5
+R2 Score: 0.9722</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 2"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">A Linear Regression model trained on 8 points predicted the 2 test points with MAE 2.5, RMSE 2.5 and R² 0.9722. The test set has only two points, so this R² is a rough guide and not strong proof of accuracy.</div>
+<nav class="pn"><a href="../Practical_01_Numpy/index.html">Previous: NumPy Arrays and Operations</a><a href="../Practical_03_Linear_Regression/index.html">Next: Linear Regression</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

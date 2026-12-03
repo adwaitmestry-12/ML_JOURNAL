@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 8 - Hierarchical Clustering</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 08</p>
+<h1><span class="mark">Hierarchical Clustering</span></h1>
+<h2><span class="h">Aim</span></h2><p>To perform Agglomerative Hierarchical Clustering and represent the results using a scatter plot and dendrogram.</p>
+<h2><span class="h">Theory</span></h2><p>Hierarchical clustering is an unsupervised method that builds a hierarchy of clusters. Agglomerative clustering starts with individual observations and repeatedly merges the closest groups. Ward linkage aims to minimise within-cluster variance.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.cluster import AgglomerativeClustering
+from sklearn.metrics import silhouette_score
+from scipy.cluster.hierarchy import linkage, dendrogram
+
+X, _ = make_blobs(n_samples=100, centers=3, cluster_std=0.8, random_state=24)
+model = AgglomerativeClustering(n_clusters=3, linkage=&quot;ward&quot;)
+labels = model.fit_predict(X)
+
+print(&quot;Number of Data Points:&quot;, len(X))
+print(&quot;Number of Clusters:&quot;, len(set(labels)))
+print(&quot;Silhouette Score:&quot;, round(silhouette_score(X, labels), 4))
+print(&quot;Cluster Labels (first 20):&quot;, labels[:20])
+
+plt.figure(figsize=(7, 5))
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap=&quot;viridis&quot;)
+plt.title(&quot;Practical 8 - Hierarchical Clusters&quot;)
+plt.tight_layout()
+plt.show()
+
+Z = linkage(X, method=&quot;ward&quot;)
+plt.figure(figsize=(12, 5))
+dendrogram(Z, truncate_mode=&quot;lastp&quot;, p=25)
+plt.title(&quot;Hierarchical Clustering Dendrogram (Ward Linkage)&quot;)
+plt.xlabel(&quot;Merged samples / clusters&quot;)
+plt.ylabel(&quot;Distance&quot;)
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Number of Data Points: 100
+Number of Clusters: 3
+Silhouette Score: 0.8591
+Cluster Labels (first 20): [2 2 2 2 0 0 1 2 1 1 1 1 0 0 0 1 0 1 1 1]</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 8"><figcaption>Graph 1</figcaption></figure><figure><img src="output_2.png" alt="Graph 2 of practical 8"><figcaption>Graph 2</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">Ward linkage formed three clusters with a silhouette score of 0.8591, the same as K-Means because both methods found the same grouping of these well-separated blobs. The dendrogram shows two long vertical jumps at the top, which supports choosing three clusters.</div>
+<nav class="pn"><a href="../Practical_07_KMeans/index.html">Previous: K-Means Clustering</a><a href="../Practical_09_PCA/index.html">Next: Principal Component Analysis (PCA)</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

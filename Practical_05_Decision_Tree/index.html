@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 5 - Decision Tree Classification</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 05</p>
+<h1><span class="mark">Decision Tree Classification</span></h1>
+<h2><span class="h">Aim</span></h2><p>To implement Decision Tree Classification and evaluate its performance.</p>
+<h2><span class="h">Theory</span></h2><p>A Decision Tree is a supervised learning algorithm that makes predictions by splitting data into branches based on feature values. The wine dataset contains three classes. A maximum tree depth is used to limit model complexity.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import matplotlib.pyplot as plt
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+wine = load_wine()
+X, y = wine.data, wine.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=24, stratify=y
+)
+model = DecisionTreeClassifier(max_depth=4, random_state=24)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print(&quot;Accuracy:&quot;, round(accuracy_score(y_test, y_pred), 4))
+print(&quot;Precision:&quot;, round(precision_score(y_test, y_pred, average=&quot;weighted&quot;), 4))
+print(&quot;Recall:&quot;, round(recall_score(y_test, y_pred, average=&quot;weighted&quot;), 4))
+print(&quot;F1 Score:&quot;, round(f1_score(y_test, y_pred, average=&quot;weighted&quot;), 4))
+
+plt.figure(figsize=(14, 8))
+plot_tree(model, feature_names=wine.feature_names,
+          class_names=wine.target_names, filled=True, rounded=True, fontsize=7)
+plt.title(&quot;Practical 5 - Decision Tree Classification&quot;)
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Accuracy: 0.8889
+Precision: 0.8962
+Recall: 0.8889
+F1 Score: 0.8898</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 5"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">A decision tree limited to depth 4 reached an accuracy of 0.8889 (32 of 36 wine test samples correct) and a weighted F1 of 0.8898. Limiting the depth keeps the tree readable and lowers the risk of overfitting.</div>
+<nav class="pn"><a href="../Practical_04_Logistic_Regression/index.html">Previous: Logistic Regression</a><a href="../Practical_06_KNN/index.html">Next: K-Nearest Neighbors (KNN)</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

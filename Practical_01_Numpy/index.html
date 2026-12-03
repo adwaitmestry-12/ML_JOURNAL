@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 1 - NumPy Arrays and Operations</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 01</p>
+<h1><span class="mark">NumPy Arrays and Operations</span></h1>
+<h2><span class="h">Aim</span></h2><p>To create NumPy arrays, inspect their properties, generate sequences, perform mathematical and statistical operations, and demonstrate broadcasting.</p>
+<h2><span class="h">Theory</span></h2><p>NumPy is a Python library for numerical computing. An ndarray stores elements of the same data type. NumPy provides array-creation functions such as zeros(), ones(), eye(), full(), empty(), arange(), and linspace(). It also provides vectorised mathematical/statistical functions. Broadcasting allows compatible arrays of different shapes to participate in element-wise operations.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import numpy as np
+
+# PRACTICAL 1(A)(i): Create an array and display its properties
+a = np.array([[10, 20, 30], [40, 50, 60]])
+print(&quot;A(i) Array:\n&quot;, a)
+print(&quot;Dimensions:&quot;, a.ndim)
+print(&quot;Shape:&quot;, a.shape)
+print(&quot;Size:&quot;, a.size)
+print(&quot;Data type:&quot;, a.dtype)
+print(&quot;Item size:&quot;, a.itemsize)
+
+# PRACTICAL 1(A)(ii): zeros, ones, eye, full and empty arrays
+print(&quot;\nA(ii) zeros:\n&quot;, np.zeros((2, 3), dtype=int))
+print(&quot;ones:\n&quot;, np.ones((2, 3), dtype=int))
+print(&quot;eye:\n&quot;, np.eye(3, dtype=int))
+print(&quot;full:\n&quot;, np.full((2, 2), 7))
+print(&quot;empty (values are uninitialised):\n&quot;, np.empty((2, 2)))
+
+# PRACTICAL 1(A)(iii): arange and linspace
+print(&quot;\nA(iii) arange:&quot;, np.arange(1, 11, 2))
+print(&quot;linspace:&quot;, np.linspace(0, 1, 5))
+
+# PRACTICAL 1(B)(i): Mathematical operations
+x = np.array([10, 20, 30])
+y = np.array([2, 4, 5])
+print(&quot;\nB(i) Addition:&quot;, x + y)
+print(&quot;Subtraction:&quot;, x - y)
+print(&quot;Multiplication:&quot;, x * y)
+print(&quot;Division:&quot;, x / y)
+
+# PRACTICAL 1(B)(ii): Mathematical functions
+values = np.array([0, np.pi / 2, np.pi])
+print(&quot;\nB(ii) Square root:&quot;, np.sqrt([1, 4, 9]))
+print(&quot;Sine:&quot;, np.round(np.sin(values), 2))
+print(&quot;Exponential:&quot;, np.round(np.exp([0, 1, 2]), 2))
+print(&quot;Log:&quot;, np.round(np.log([1, np.e, np.e**2]), 2))
+
+# PRACTICAL 1(B)(iii): Statistical functions
+data = np.array([10, 20, 30, 40, 50])
+print(&quot;\nB(iii) Mean:&quot;, np.mean(data))
+print(&quot;Median:&quot;, np.median(data))
+print(&quot;Standard deviation:&quot;, round(np.std(data), 2))
+print(&quot;Variance:&quot;, np.var(data))
+print(&quot;Minimum:&quot;, np.min(data))
+print(&quot;Maximum:&quot;, np.max(data))
+print(&quot;Sum:&quot;, np.sum(data))
+
+# PRACTICAL 1(B)(iv): Broadcasting
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+add_value = np.array([10, 20, 30])
+print(&quot;\nB(iv) Matrix:\n&quot;, matrix)
+print(&quot;After broadcasting addition:\n&quot;, matrix + add_value)</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">A(i) Array:
+ [[10 20 30]
+ [40 50 60]]
+Dimensions: 2
+Shape: (2, 3)
+Size: 6
+Data type: int64
+Item size: 8
+
+A(ii) zeros:
+ [[0 0 0]
+ [0 0 0]]
+ones:
+ [[1 1 1]
+ [1 1 1]]
+eye:
+ [[1 0 0]
+ [0 1 0]
+ [0 0 1]]
+full:
+ [[7 7]
+ [7 7]]
+empty (values are uninitialised):
+ [[3.5e-323 3.5e-323]
+ [3.5e-323 3.5e-323]]
+
+A(iii) arange: [1 3 5 7 9]
+linspace: [0.   0.25 0.5  0.75 1.  ]
+
+B(i) Addition: [12 24 35]
+Subtraction: [ 8 16 25]
+Multiplication: [ 20  80 150]
+Division: [5. 5. 6.]
+
+B(ii) Square root: [1. 2. 3.]
+Sine: [0. 1. 0.]
+Exponential: [1.   2.72 7.39]
+Log: [0. 1. 2.]
+
+B(iii) Mean: 30.0
+Median: 30.0
+Standard deviation: 14.14
+Variance: 200.0
+Minimum: 10
+Maximum: 50
+Sum: 150
+
+B(iv) Matrix:
+ [[1 2 3]
+ [4 5 6]]
+After broadcasting addition:
+ [[11 22 33]
+ [14 25 36]]</pre>
+
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">All the NumPy operations ran successfully: array creation and properties, zeros/ones/eye/full/empty, arange and linspace, arithmetic, mathematical and statistical functions, and broadcasting. For [10, 20, 30, 40, 50] the mean and median are both 30.0, the variance is 200.0 and the standard deviation is 14.14. Broadcasting added [10, 20, 30] to every row of the 2 × 3 matrix.</div>
+<nav class="pn"><span></span><a href="../Practical_02_Regression_Techniques/index.html">Next: Regression Techniques</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

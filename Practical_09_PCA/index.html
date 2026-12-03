@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 9 - Principal Component Analysis (PCA)</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 09</p>
+<h1><span class="mark">Principal Component Analysis (PCA)</span></h1>
+<h2><span class="h">Aim</span></h2><p>To reduce the dimensionality of a dataset using PCA and visualise it in two dimensions.</p>
+<h2><span class="h">Theory</span></h2><p>PCA is an unsupervised dimensionality-reduction technique. It transforms correlated features into a smaller set of principal components that retain as much variance as possible. Standardisation is applied before PCA because the features have different scales.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import matplotlib.pyplot as plt
+from sklearn.datasets import load_wine
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+wine = load_wine()
+X, y = wine.data, wine.target
+X_scaled = StandardScaler().fit_transform(X)
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_scaled)
+
+print(&quot;Original Dataset Shape:&quot;, X.shape)
+print(&quot;Reduced Dataset Shape:&quot;, X_pca.shape)
+print(&quot;Explained Variance Ratio:&quot;, pca.explained_variance_ratio_.round(4))
+print(&quot;Cumulative Explained Variance:&quot;, round(pca.explained_variance_ratio_.sum(), 4))
+print(&quot;First Five Rows:\n&quot;, X_pca[:5].round(3))
+
+plt.scatter(X_pca[:, 0], X_pca[:, 1], c=y, cmap=&quot;viridis&quot;)
+plt.xlabel(&quot;Principal Component 1&quot;)
+plt.ylabel(&quot;Principal Component 2&quot;)
+plt.title(&quot;Practical 9 - PCA 2D Projection&quot;)
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Original Dataset Shape: (178, 13)
+Reduced Dataset Shape: (178, 2)
+Explained Variance Ratio: [0.362  0.1921]
+Cumulative Explained Variance: 0.5541
+First Five Rows:
+ [[ 3.317  1.443]
+ [ 2.209 -0.333]
+ [ 2.517  1.031]
+ [ 3.757  2.756]
+ [ 1.009  0.87 ]]</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 9"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">PCA reduced the wine data from 178 × 13 to 178 × 2. PC1 explains 36.2% and PC2 19.21% of the variance, so the two components keep 55.41% together. The 2-D plot separates the three wine classes fairly well, but some information from the other dimensions is lost.</div>
+<nav class="pn"><a href="../Practical_08_Hierarchical_Clustering/index.html">Previous: Hierarchical Clustering</a><a href="../Practical_10_Association_Rule_Learning/index.html">Next: Association Rule Learning</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

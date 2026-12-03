@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 6 - K-Nearest Neighbors (KNN)</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 06</p>
+<h1><span class="mark">K-Nearest Neighbors (KNN)</span></h1>
+<h2><span class="h">Aim</span></h2><p>To implement the K-Nearest Neighbors algorithm and evaluate its classification performance.</p>
+<h2><span class="h">Theory</span></h2><p>KNN is a supervised, instance-based algorithm. It predicts a class by looking at the nearest training samples. Features are standardised so that measurements on larger scales do not dominate distance calculations.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=24, stratify=y
+)
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print(&quot;Accuracy:&quot;, round(accuracy_score(y_test, y_pred), 4))
+print(&quot;Precision:&quot;, round(precision_score(y_test, y_pred, average=&quot;weighted&quot;), 4))
+print(&quot;Recall:&quot;, round(recall_score(y_test, y_pred, average=&quot;weighted&quot;), 4))
+print(&quot;F1 Score:&quot;, round(f1_score(y_test, y_pred, average=&quot;weighted&quot;), 4))
+
+plt.scatter(X_test[:, 0], X_test[:, 1], c=y_pred, cmap=&quot;viridis&quot;, edgecolors=&quot;black&quot;)
+plt.xlabel(&quot;Sepal Length&quot;)
+plt.ylabel(&quot;Sepal Width&quot;)
+plt.title(&quot;Practical 6 - KNN Predicted Classes&quot;)
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Accuracy: 0.9667
+Precision: 0.9697
+Recall: 0.9667
+F1 Score: 0.9666</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 6"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">KNN with k = 5 on standardised Iris features reached an accuracy of 0.9667 (29 of 30 test samples correct) and a weighted F1 of 0.9666.</div>
+<nav class="pn"><a href="../Practical_05_Decision_Tree/index.html">Previous: Decision Tree Classification</a><a href="../Practical_07_KMeans/index.html">Next: K-Means Clustering</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

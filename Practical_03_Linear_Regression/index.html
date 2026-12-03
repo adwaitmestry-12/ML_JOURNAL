@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 3 - Linear Regression</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 03</p>
+<h1><span class="mark">Linear Regression</span></h1>
+<h2><span class="h">Aim</span></h2><p>To implement Linear Regression and evaluate the model using MAE, MSE, RMSE, and R².</p>
+<h2><span class="h">Theory</span></h2><p>Linear Regression is a supervised learning algorithm used to predict continuous values. It fits a line that minimises the sum of squared prediction errors. The diabetes dataset is used, with one feature selected for prediction.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+data = load_diabetes()
+X = data.data[:, [2]]
+y = data.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=24
+)
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print(&quot;Actual values:&quot;, y_test[:5])
+print(&quot;Predicted values:&quot;, np.round(y_pred[:5], 2))
+print(&quot;MAE:&quot;, round(mean_absolute_error(y_test, y_pred), 2))
+print(&quot;MSE:&quot;, round(mean_squared_error(y_test, y_pred), 2))
+print(&quot;RMSE:&quot;, round(np.sqrt(mean_squared_error(y_test, y_pred)), 2))
+print(&quot;R2 Score:&quot;, round(r2_score(y_test, y_pred), 4))
+
+plt.scatter(y_test, y_pred)
+plt.xlabel(&quot;Actual Values&quot;)
+plt.ylabel(&quot;Predicted Values&quot;)
+plt.title(&quot;Practical 3 - Linear Regression&quot;)
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Actual values: [ 89.  59. 128.  53. 168.]
+Predicted values: [ 93.19  89.01 169.45 121.39 134.97]
+MAE: 55.95
+MSE: 4481.82
+RMSE: 66.95
+R2 Score: 0.1884</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 3"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">Using only one feature (BMI) from the diabetes dataset, the model gave MAE 55.95, RMSE 66.95 and R² 0.1884. It explains only about 19% of the variation in the target, so one feature is not enough and more features are needed for a better fit.</div>
+<nav class="pn"><a href="../Practical_02_Regression_Techniques/index.html">Previous: Regression Techniques</a><a href="../Practical_04_Logistic_Regression/index.html">Next: Logistic Regression</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>

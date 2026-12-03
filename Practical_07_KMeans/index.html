@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practical 7 - K-Means Clustering</title><link rel="stylesheet" href="../style.css"></head><body><main class="page">
+<a class="back" href="../index.html">‹ All practicals</a>
+<p class="kicker">Practical 07</p>
+<h1><span class="mark">K-Means Clustering</span></h1>
+<h2><span class="h">Aim</span></h2><p>To group data points into clusters using the K-Means clustering algorithm.</p>
+<h2><span class="h">Theory</span></h2><p>K-Means is an unsupervised learning algorithm. It partitions observations into a chosen number of clusters by assigning each point to its nearest centroid and updating the centroids iteratively.</p>
+<h2><span class="h">Python code</span></h2>
+<div class="code"><button class="copy">Copy</button><pre>import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+X, _ = make_blobs(n_samples=100, centers=3, cluster_std=0.8, random_state=24)
+model = KMeans(n_clusters=3, n_init=10, random_state=24)
+labels = model.fit_predict(X)
+
+print(&quot;Number of Data Points:&quot;, len(X))
+print(&quot;Number of Clusters:&quot;, len(set(labels)))
+print(&quot;Inertia:&quot;, round(model.inertia_, 2))
+print(&quot;Silhouette Score:&quot;, round(silhouette_score(X, labels), 4))
+print(&quot;Cluster Centres:\n&quot;, model.cluster_centers_)
+
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap=&quot;viridis&quot;)
+plt.scatter(model.cluster_centers_[:, 0], model.cluster_centers_[:, 1],
+            marker=&quot;X&quot;, s=200, color=&quot;red&quot;, label=&quot;Centroids&quot;)
+plt.title(&quot;Practical 7 - K-Means Clustering&quot;)
+plt.legend()
+plt.tight_layout()
+plt.show()</pre></div>
+<h2><span class="h">Output</span></h2>
+<pre class="out">Number of Data Points: 100
+Number of Clusters: 3
+Inertia: 123.19
+Silhouette Score: 0.8591
+Cluster Centres:
+ [[-2.84446892  4.92441311]
+ [ 9.91178981 -5.34419579]
+ [ 9.2006361   4.08551221]]</pre>
+<figure><img src="output_1.png" alt="Graph 1 of practical 7"><figcaption>Graph 1</figcaption></figure>
+<h2><span class="h">Conclusion</span></h2>
+<div class="box">K-Means grouped the 100 points into three clusters with an inertia of 123.19 and a silhouette score of 0.8591. A silhouette close to 1 means the clusters are compact and well separated.</div>
+<nav class="pn"><a href="../Practical_06_KNN/index.html">Previous: K-Nearest Neighbors (KNN)</a><a href="../Practical_08_Hierarchical_Clustering/index.html">Next: Hierarchical Clustering</a></nav>
+<footer>Ashok Raja Pillai | 55019 | B.Sc. Data Science</footer></main><script>document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})}});</script></body></html>
